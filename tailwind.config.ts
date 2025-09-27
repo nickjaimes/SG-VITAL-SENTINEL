@@ -22,6 +22,7 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -47,6 +48,21 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "medical-card": {
+          DEFAULT: "hsl(var(--medical-card))",
+          foreground: "hsl(var(--medical-card-foreground))",
+        },
+        vital: {
+          heart: "hsl(var(--vital-heart))",
+          oxygen: "hsl(var(--vital-oxygen))",
+          pressure: "hsl(var(--vital-pressure))",
+          glucose: "hsl(var(--vital-glucose))",
+        },
+        status: {
+          normal: "hsl(var(--status-normal))",
+          warning: "hsl(var(--status-warning))",
+          critical: "hsl(var(--status-critical))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -62,6 +78,16 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      backgroundImage: {
+        "gradient-primary": "var(--gradient-primary)",
+        "gradient-medical": "var(--gradient-medical)",
+        "gradient-vital": "var(--gradient-vital)",
+      },
+      boxShadow: {
+        "medical": "var(--shadow-medical)",
+        "vital": "var(--shadow-vital)",
+        "glow": "var(--shadow-glow)",
       },
       keyframes: {
         "accordion-down": {
@@ -80,10 +106,25 @@ export default {
             height: "0",
           },
         },
+        "heartbeat": {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.05)" },
+        },
+        "pulse-vital": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
+        },
+        "scan-line": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(100%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "heartbeat": "heartbeat 1s ease-in-out infinite",
+        "pulse-vital": "pulse-vital 2s ease-in-out infinite",
+        "scan-line": "scan-line 2s linear infinite",
       },
     },
   },
